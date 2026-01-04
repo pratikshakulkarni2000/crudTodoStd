@@ -1,0 +1,45 @@
+<h2 class="bg-primary text-center p-3">TODO Crud</h2>
+
+<div class="container my-4">
+  <div class="row">
+    <div class="col-md-6 mb-2">
+      <div class="card p-3">
+        <div class="form-group">
+          <label for="todoItem">Todo Item</label>
+          <input #todoItem type="text" class="form-control" />
+        </div>
+        <button (click)="onAdd()"
+        *ngIf="!isInEditMode" mat-raised-button color="primary">
+          Add Todo
+        </button>
+        <button (click)="onUpdate()" *ngIf="isInEditMode" mat-raised-button color="accent">
+          Update Todo
+        </button>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <ul class="list-group" *ngIf="todoArr.length > 0; else noTodo">
+        <li
+          class="list-group-item d-flex justify-content-between"
+          *ngFor="let todo of todoArr; trackBy: trackbyid"
+        >
+          <strong>{{ todo.todoItem }}</strong>
+          <div class="example-button-container">
+            <button (click)="onEdit(todo)" class="mr-2" mat-fab color="primary">
+              <mat-icon
+                ><span class="material-symbols-outlined"> edit </span></mat-icon
+              >
+            </button>
+            <button (click)="onRemove(todo.todoId)" mat-fab color="accent">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </li>
+      </ul>
+      <ng-template #noTodo>
+        <p class="alert alert-warning">No Todo's!!!</p>
+      </ng-template>
+    </div>
+  </div>
+</div>
